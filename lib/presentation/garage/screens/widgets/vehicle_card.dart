@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:garage_log/core/utils/currency_formatter.dart';
 import 'package:garage_log/data/models/vehicle_summary.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 
 class VehicleCard extends StatelessWidget {
   final VehicleSummary summary;
@@ -19,6 +20,7 @@ class VehicleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final vehicle = summary.vehicle;
     final hasImage =
         vehicle.imagePath != null &&
@@ -80,7 +82,7 @@ class VehicleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${summary.recordCount} logs • ${CurrencyFormatter.format(summary.totalSpent)}',
+                      '${l10n.logsCountLabel(summary.recordCount)} • ${CurrencyFormatter.format(summary.totalSpent)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -94,7 +96,7 @@ class VehicleCard extends StatelessWidget {
               IconButton(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined),
-                tooltip: 'Edit',
+                tooltip: l10n.editVehicle,
               ),
             ],
           ),

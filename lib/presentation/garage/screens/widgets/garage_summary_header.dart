@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:garage_log/core/utils/currency_formatter.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 
 class GarageSummaryHeader extends StatelessWidget {
   final int vehicleCount;
@@ -16,6 +17,7 @@ class GarageSummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -25,7 +27,7 @@ class GarageSummaryHeader extends StatelessWidget {
           children: [
             Expanded(
               child: _StatColumn(
-                label: 'Vehicles',
+                label: l10n.vehiclesStatLabel,
                 value: vehicleCount.toString(),
                 theme: theme,
               ),
@@ -33,7 +35,7 @@ class GarageSummaryHeader extends StatelessWidget {
             _VerticalDivider(theme: theme),
             Expanded(
               child: _StatColumn(
-                label: 'Services',
+                label: l10n.servicesStatLabel,
                 value: totalRecords.toString(),
                 theme: theme,
               ),
@@ -42,7 +44,7 @@ class GarageSummaryHeader extends StatelessWidget {
             Expanded(
               flex: 2,
               child: _StatColumn(
-                label: 'Total Spent',
+                label: l10n.totalSpentStatLabel,
                 value: CurrencyFormatter.format(totalSpent),
                 theme: theme,
                 highlight: true,
