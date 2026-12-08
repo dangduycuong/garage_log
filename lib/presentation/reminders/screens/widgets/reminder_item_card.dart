@@ -5,6 +5,7 @@ import 'package:garage_log/core/utils/currency_formatter.dart';
 import 'package:garage_log/core/utils/date_helper.dart';
 import 'package:garage_log/data/models/reminder_model.dart';
 import 'package:garage_log/data/models/vehicle_model.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 
 class ReminderItemCard extends StatelessWidget {
   final ReminderModel reminder;
@@ -23,6 +24,7 @@ class ReminderItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final category = MaintenanceCategories.findById(reminder.categoryId);
     final daysLeft = DateHelper.daysUntil(reminder.dueDate);
 
@@ -31,6 +33,7 @@ class ReminderItemCard extends StatelessWidget {
       reminder.isCompleted,
     );
     final String statusText = _resolveStatusText(
+      l10n,
       daysLeft,
       reminder.isCompleted,
     );
@@ -105,6 +108,7 @@ class ReminderItemCard extends StatelessWidget {
             IconButton(
               onPressed: onDelete,
               icon: const Icon(Icons.delete_outline, size: 20),
+              tooltip: l10n.deleteButton,
             ),
           ],
         ),
@@ -119,10 +123,14 @@ class ReminderItemCard extends StatelessWidget {
     return AppColors.primaryLight;
   }
 
-  String _resolveStatusText(int daysLeft, bool isCompleted) {
-    if (isCompleted) return 'Done';
-    if (daysLeft < 0) return '${daysLeft.abs()}d overdue';
-    if (daysLeft == 0) return 'Due today';
-    return 'In ${daysLeft}d';
+  String _resolveStatusText(
+    AppLocalizations l10n,
+    int daysLeft,
+    bool isCompleted,
+  ) {
+    if (isCompleted) return l10n.doneStatus;
+    if (daysLeft < 0) return '-${daysLeft.abs()}d';
+    if (daysLeft == 0) return l10n.dueTodayStatus;
+    return '+${daysLeft}d';
   }
 }

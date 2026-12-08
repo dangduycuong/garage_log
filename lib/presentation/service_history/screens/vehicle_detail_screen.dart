@@ -93,8 +93,8 @@ class VehicleDetailScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(top: 24),
                     child: EmptyStateWidget(
                       icon: Icons.build_circle_outlined,
-                      title: 'No Service Logs Yet',
-                      subtitle: 'Record oil changes, tire rotations, and repairs to keep a complete history.',
+                      title: l10n.noServiceLogsTitle,
+                      subtitle: l10n.noServiceLogsSubtitle,
                       actionLabel: l10n.addServiceRecord,
                       onAction: () => _openAddOrEditRecord(context),
                     ),

@@ -60,6 +60,7 @@ class ReceiptImagePicker extends StatelessWidget {
   }
 
   void _showSourceSheet(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     showModalBottomSheet<void>(
       context: context,
       builder: (ctx) => SafeArea(
@@ -67,7 +68,7 @@ class ReceiptImagePicker extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.camera_alt_outlined),
-              title: const Text('Scan / Take Receipt Photo'),
+              title: Text(l10n.takePhoto),
               onTap: () {
                 Navigator.of(ctx).pop();
                 onPickImage(ImageSource.camera);
@@ -75,7 +76,7 @@ class ReceiptImagePicker extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Choose from Gallery'),
+              title: Text(l10n.chooseFromGallery),
               onTap: () {
                 Navigator.of(ctx).pop();
                 onPickImage(ImageSource.gallery);
