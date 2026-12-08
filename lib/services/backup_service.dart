@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -11,19 +12,24 @@ import 'package:garage_log/data/models/vehicle_model.dart';
 import 'package:garage_log/data/repositories/reminder_repository.dart';
 import 'package:garage_log/data/repositories/service_record_repository.dart';
 import 'package:garage_log/data/repositories/vehicle_repository.dart';
+import 'package:garage_log/services/notification_service.dart';
 
 class BackupService {
   final VehicleRepository _vehicleRepo;
   final ServiceRecordRepository _recordRepo;
   final ReminderRepository _reminderRepo;
+  final NotificationService _notificationService;
 
   BackupService({
     VehicleRepository? vehicleRepo,
     ServiceRecordRepository? recordRepo,
     ReminderRepository? reminderRepo,
+    NotificationService? notificationService,
   }) : _vehicleRepo = vehicleRepo ?? VehicleRepository(),
        _recordRepo = recordRepo ?? ServiceRecordRepository(),
-       _reminderRepo = reminderRepo ?? ReminderRepository();
+       _reminderRepo = reminderRepo ?? ReminderRepository(),
+       _notificationService =
+           notificationService ?? NotificationService.instance;
 
   Future<void> exportBackupJson({Rect? sharePositionOrigin}) async {
     final vehicles = await _vehicleRepo.getAllVehicles();
@@ -59,6 +65,22 @@ class BackupService {
     );
   }
 
+  Future<bool> pickAndImportBackupJson() async {
+    final FilePickerResult? result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['json'],
+    );
+
+    if (result == null || result.files.single.path == null) {
+      return false;
+    }
+
+    final File file = File(result.files.single.path!);
+    final String jsonContent = await file.readAsString();
+    await importBackupJson(jsonContent);
+    return true;
+  }
+
   Future<void> importBackupJson(String jsonContent) async {
     final Map<String, dynamic> decoded =
         jsonDecode(jsonContent) as Map<String, dynamic>;
@@ -79,6 +101,10 @@ class BackupService {
         .map((item) => ReminderModel.fromMap(item as Map<String, dynamic>))
         .toList();
 
+    final Map<String, VehicleModel> vehicleMap = {
+      for (final v in vehiclesList) v.id: v,
+    };
+
     for (final vehicle in vehiclesList) {
       await _vehicleRepo.insertVehicle(vehicle);
     }
@@ -87,6 +113,16 @@ class BackupService {
     }
     for (final reminder in remindersList) {
       await _reminderRepo.insertReminder(reminder);
+      if (!reminder.isCompleted) {
+        final v = vehicleMap[reminder.vehicleId];
+        final label = v != null ? '${v.year} ${v.name}' : 'Your vehicle';
+        await _notificationService.scheduleReminder(
+          notificationId: reminder.notificationId,
+          title: 'Maintenance Due: ${reminder.title}',
+          body: 'Scheduled service reminder for $label.',
+          scheduledDate: reminder.dueDate,
+        );
+      }
     }
   }
 }
