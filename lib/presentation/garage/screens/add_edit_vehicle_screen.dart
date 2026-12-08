@@ -93,9 +93,7 @@ class _AddEditVehicleScreenState extends State<AddEditVehicleScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.deleteButton),
-        content: const Text(
-          'Delete this vehicle and all its maintenance logs permanently?',
-        ),
+        content: Text(l10n.deleteVehicleConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -187,10 +185,16 @@ class _AddEditVehicleScreenState extends State<AddEditVehicleScreen> {
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     initialValue: _distanceUnit,
-                    decoration: const InputDecoration(labelText: 'Unit'),
-                    items: const [
-                      DropdownMenuItem(value: 'mi', child: Text('Miles (mi)')),
-                      DropdownMenuItem(value: 'km', child: Text('Km (km)')),
+                    decoration: InputDecoration(labelText: l10n.unitLabel),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'mi',
+                        child: Text(l10n.milesUnitLabel),
+                      ),
+                      DropdownMenuItem(
+                        value: 'km',
+                        child: Text(l10n.kmUnitLabel),
+                      ),
                     ],
                     onChanged: (val) {
                       if (val != null) setState(() => _distanceUnit = val);

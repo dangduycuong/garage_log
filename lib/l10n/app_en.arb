@@ -25,5 +25,88 @@
   "cancelButton": "Cancel",
   "deleteButton": "Delete",
   "noVehiclesTitle": "No Vehicles Yet",
-  "noVehiclesSubtitle": "Add your first vehicle to start tracking maintenance and expenses."
+  "noVehiclesSubtitle": "Add your first vehicle to start tracking maintenance and expenses.",
+  "vehiclesStatLabel": "Vehicles",
+  "servicesStatLabel": "Services",
+  "totalSpentStatLabel": "Total Spent",
+  "logsCountLabel": "{count} logs",
+  "@logsCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "tapToAddVehiclePhoto": "Tap to add vehicle photo (Optional)",
+  "takePhoto": "Take Photo",
+  "chooseFromGallery": "Choose from Gallery",
+  "scanReceiptPhoto": "Scan / Take Receipt Photo",
+  "deleteVehicleConfirm": "Delete this vehicle and all its maintenance logs permanently?",
+  "unitLabel": "Unit",
+  "milesUnitLabel": "Miles (mi)",
+  "kmUnitLabel": "Km (km)",
+  "proLimitMessage": "Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.",
+  "categoryLabel": "Category",
+  "serviceTitleLabel": "Service Title",
+  "odometerLabel": "Odometer",
+  "deleteRecordConfirm": "Delete this maintenance record permanently?",
+  "noServiceLogsTitle": "No Service Logs Yet",
+  "noServiceLogsSubtitle": "Record oil changes, tire rotations, and repairs to keep a complete history.",
+  "serviceRecordsCount": "{count} service records",
+  "@serviceRecordsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "vehicleLabel": "Vehicle",
+  "reminderTitleLabel": "Reminder Title",
+  "dueDateLabel": "Due Date",
+  "targetOdometerOptional": "Target Odometer (Optional)",
+  "addVehicleFirstWarning": "Please add a vehicle in My Garage first.",
+  "noRemindersTitle": "No Maintenance Reminders",
+  "noRemindersSubtitle": "Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.",
+  "upcomingSection": "UPCOMING ({count})",
+  "@upcomingSection": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "completedSection": "COMPLETED ({count})",
+  "@completedSection": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "statusDone": "Done",
+  "statusOverdue": "{days}d overdue",
+  "@statusOverdue": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "statusDueToday": "Due today",
+  "statusInDays": "In {days}d",
+  "@statusInDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "appearanceSetting": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "backupSubtitle": "Export local database to JSON file",
+  "legalTitle": "Terms & Privacy Disclaimer",
+  "legalSection1Title": "1. Offline-First Data Storage",
+  "legalSection1Body": "All vehicle logs, receipts, and reminders are stored locally on your device. GarageLog does not collect or upload your personal data to external servers.",
+  "legalSection2Title": "2. Limitation of Liability",
+  "legalSection2Body": "This application is provided \"AS-IS\" for personal record-keeping only. Users are solely responsible for verifying maintenance schedules, numbers, and backing up their data regularly.",
+  "iUnderstandButton": "I Understand",
+  "catOilChange": "Oil & Filter Change",
+  "catTires": "Tires & Alignment",
+  "catBrakes": "Brake Pads & Rotors",
+  "catBattery": "Battery & Electrical",
+  "catFluids": "Coolant & Fluids",
+  "catFilters": "Air & Cabin Filters",
+  "catEngine": "Engine & Transmission",
+  "catInspection": "State Inspection & Registration",
+  "catOther": "Other Repair / Upgrade"
 }

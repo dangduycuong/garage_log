@@ -257,6 +257,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your first vehicle to start tracking maintenance and expenses.'**
   String get noVehiclesSubtitle;
+
+  /// No description provided for @vehiclesStatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get vehiclesStatLabel;
+
+  /// No description provided for @servicesStatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get servicesStatLabel;
+
+  /// No description provided for @totalSpentStatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Spent'**
+  String get totalSpentStatLabel;
+
+  /// No description provided for @logsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} logs'**
+  String logsCountLabel(int count);
+
+  /// No description provided for @tapToAddVehiclePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add vehicle photo (Optional)'**
+  String get tapToAddVehiclePhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @scanReceiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan / Take Receipt Photo'**
+  String get scanReceiptPhoto;
+
+  /// No description provided for @deleteVehicleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this vehicle and all its maintenance logs permanently?'**
+  String get deleteVehicleConfirm;
+
+  /// No description provided for @unitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get unitLabel;
+
+  /// No description provided for @milesUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Miles (mi)'**
+  String get milesUnitLabel;
+
+  /// No description provided for @kmUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Km (km)'**
+  String get kmUnitLabel;
+
+  /// No description provided for @proLimitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.'**
+  String get proLimitMessage;
+
+  /// No description provided for @categoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get categoryLabel;
+
+  /// No description provided for @serviceTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Title'**
+  String get serviceTitleLabel;
+
+  /// No description provided for @odometerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Odometer'**
+  String get odometerLabel;
+
+  /// No description provided for @deleteRecordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this maintenance record permanently?'**
+  String get deleteRecordConfirm;
+
+  /// No description provided for @noServiceLogsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Service Logs Yet'**
+  String get noServiceLogsTitle;
+
+  /// No description provided for @noServiceLogsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record oil changes, tire rotations, and repairs to keep a complete history.'**
+  String get noServiceLogsSubtitle;
+
+  /// No description provided for @serviceRecordsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} service records'**
+  String serviceRecordsCount(int count);
+
+  /// No description provided for @vehicleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get vehicleLabel;
+
+  /// No description provided for @reminderTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Title'**
+  String get reminderTitleLabel;
+
+  /// No description provided for @dueDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get dueDateLabel;
+
+  /// No description provided for @targetOdometerOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Odometer (Optional)'**
+  String get targetOdometerOptional;
+
+  /// No description provided for @addVehicleFirstWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a vehicle in My Garage first.'**
+  String get addVehicleFirstWarning;
+
+  /// No description provided for @noRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Maintenance Reminders'**
+  String get noRemindersTitle;
+
+  /// No description provided for @noRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.'**
+  String get noRemindersSubtitle;
+
+  /// No description provided for @upcomingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'UPCOMING ({count})'**
+  String upcomingSection(int count);
+
+  /// No description provided for @completedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'COMPLETED ({count})'**
+  String completedSection(int count);
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get statusDone;
+
+  /// No description provided for @statusOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d overdue'**
+  String statusOverdue(int days);
+
+  /// No description provided for @statusDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get statusDueToday;
+
+  /// No description provided for @statusInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days}d'**
+  String statusInDays(int days);
+
+  /// No description provided for @appearanceSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceSetting;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export local database to JSON file'**
+  String get backupSubtitle;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Privacy Disclaimer'**
+  String get legalTitle;
+
+  /// No description provided for @legalSection1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Offline-First Data Storage'**
+  String get legalSection1Title;
+
+  /// No description provided for @legalSection1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'All vehicle logs, receipts, and reminders are stored locally on your device. GarageLog does not collect or upload your personal data to external servers.'**
+  String get legalSection1Body;
+
+  /// No description provided for @legalSection2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Limitation of Liability'**
+  String get legalSection2Title;
+
+  /// No description provided for @legalSection2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'This application is provided \"AS-IS\" for personal record-keeping only. Users are solely responsible for verifying maintenance schedules, numbers, and backing up their data regularly.'**
+  String get legalSection2Body;
+
+  /// No description provided for @iUnderstandButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I Understand'**
+  String get iUnderstandButton;
+
+  /// No description provided for @catOilChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil & Filter Change'**
+  String get catOilChange;
+
+  /// No description provided for @catTires.
+  ///
+  /// In en, this message translates to:
+  /// **'Tires & Alignment'**
+  String get catTires;
+
+  /// No description provided for @catBrakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Brake Pads & Rotors'**
+  String get catBrakes;
+
+  /// No description provided for @catBattery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery & Electrical'**
+  String get catBattery;
+
+  /// No description provided for @catFluids.
+  ///
+  /// In en, this message translates to:
+  /// **'Coolant & Fluids'**
+  String get catFluids;
+
+  /// No description provided for @catFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Air & Cabin Filters'**
+  String get catFilters;
+
+  /// No description provided for @catEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine & Transmission'**
+  String get catEngine;
+
+  /// No description provided for @catInspection.
+  ///
+  /// In en, this message translates to:
+  /// **'State Inspection & Registration'**
+  String get catInspection;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Repair / Upgrade'**
+  String get catOther;
 }
 
 class _AppLocalizationsDelegate
