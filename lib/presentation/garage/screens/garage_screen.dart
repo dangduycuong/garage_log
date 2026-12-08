@@ -9,6 +9,8 @@ import 'package:garage_log/presentation/garage/cubit/garage_state.dart';
 import 'package:garage_log/presentation/garage/screens/add_edit_vehicle_screen.dart';
 import 'package:garage_log/presentation/garage/screens/widgets/garage_summary_header.dart';
 import 'package:garage_log/presentation/garage/screens/widgets/vehicle_card.dart';
+import 'package:garage_log/presentation/service_history/cubit/service_history_cubit.dart';
+import 'package:garage_log/presentation/service_history/screens/vehicle_detail_screen.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_cubit.dart';
 
 class GarageScreen extends StatelessWidget {
@@ -28,6 +30,17 @@ class GarageScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => AddEditVehicleScreen(vehicle: vehicle),
+      ),
+    );
+  }
+
+  void _openVehicleDetail(BuildContext context, VehicleModel vehicle) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider(
+          create: (_) => ServiceHistoryCubit(vehicle: vehicle)..loadHistory(),
+          child: const VehicleDetailScreen(),
+        ),
       ),
     );
   }
@@ -102,9 +115,7 @@ class GarageScreen extends StatelessWidget {
                 ...state.vehicles.map(
                   (summary) => VehicleCard(
                     summary: summary,
-                    onTap: () {
-                      // Sẽ mở màn hình Chi tiết lịch sử bảo dưỡng ở nhánh tiếp theo
-                    },
+                    onTap: () => _openVehicleDetail(context, summary.vehicle),
                     onEdit: () => _openAddOrEditVehicle(
                       context,
                       vehicle: summary.vehicle,
