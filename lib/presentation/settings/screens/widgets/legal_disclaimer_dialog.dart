@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 
 class LegalDisclaimerDialog extends StatelessWidget {
   const LegalDisclaimerDialog({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: const Text('Terms & Privacy Disclaimer'),
+      title: Text(l10n.termsDisclaimerTitle),
       content: const SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -35,7 +38,7 @@ class LegalDisclaimerDialog extends StatelessWidget {
       actions: [
         FilledButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('I Understand'),
+          child: Text(l10n.iUnderstandButton),
         ),
       ],
     );

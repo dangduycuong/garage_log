@@ -98,9 +98,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalSpentStatLabel => 'Total Spent';
 
   @override
-  String logsCountLabel(int count) {
-    return '$count logs';
-  }
+  String get logsCountSuffix => 'logs';
+
+  @override
+  String get editTooltip => 'Edit';
 
   @override
   String get tapToAddVehiclePhoto => 'Tap to add vehicle photo (Optional)';
@@ -112,9 +113,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseFromGallery => 'Choose from Gallery';
 
   @override
-  String get scanReceiptPhoto => 'Scan / Take Receipt Photo';
-
-  @override
   String get deleteVehicleConfirm =>
       'Delete this vehicle and all its maintenance logs permanently?';
 
@@ -122,14 +120,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitLabel => 'Unit';
 
   @override
-  String get milesUnitLabel => 'Miles (mi)';
+  String get milesUnit => 'Miles (mi)';
 
   @override
-  String get kmUnitLabel => 'Km (km)';
+  String get kmUnit => 'Km (km)';
 
   @override
-  String get proLimitMessage =>
+  String get freePlanLimitMessage =>
       'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.';
+
+  @override
+  String get appearanceSetting => 'Appearance';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get exportBackupTitle => 'Export Backup (JSON)';
+
+  @override
+  String get exportBackupSubtitle => 'Save local database to a JSON file';
+
+  @override
+  String get restoreBackupTitle => 'Restore Backup (JSON)';
+
+  @override
+  String get restoreBackupSubtitle => 'Import data from a GarageLog JSON file';
+
+  @override
+  String get termsDisclaimerTitle => 'Terms & Privacy Disclaimer';
+
+  @override
+  String get iUnderstandButton => 'I Understand';
 
   @override
   String get categoryLabel => 'Category';
@@ -141,10 +169,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get odometerLabel => 'Odometer';
 
   @override
-  String get deleteRecordConfirm =>
-      'Delete this maintenance record permanently?';
-
-  @override
   String get noServiceLogsTitle => 'No Service Logs Yet';
 
   @override
@@ -152,9 +176,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record oil changes, tire rotations, and repairs to keep a complete history.';
 
   @override
-  String serviceRecordsCount(int count) {
-    return '$count service records';
-  }
+  String get deleteRecordConfirm =>
+      'Delete this maintenance record permanently?';
+
+  @override
+  String get serviceRecordsSuffix => 'service records';
+
+  @override
+  String get noRemindersTitle => 'No Maintenance Reminders';
+
+  @override
+  String get noRemindersSubtitle =>
+      'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.';
+
+  @override
+  String get upcomingSection => 'UPCOMING';
+
+  @override
+  String get completedSection => 'COMPLETED';
 
   @override
   String get vehicleLabel => 'Vehicle';
@@ -173,72 +212,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please add a vehicle in My Garage first.';
 
   @override
-  String get noRemindersTitle => 'No Maintenance Reminders';
+  String get doneStatus => 'Done';
 
   @override
-  String get noRemindersSubtitle =>
-      'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.';
-
-  @override
-  String upcomingSection(int count) {
-    return 'UPCOMING ($count)';
-  }
-
-  @override
-  String completedSection(int count) {
-    return 'COMPLETED ($count)';
-  }
-
-  @override
-  String get statusDone => 'Done';
-
-  @override
-  String statusOverdue(int days) {
-    return '${days}d overdue';
-  }
-
-  @override
-  String get statusDueToday => 'Due today';
-
-  @override
-  String statusInDays(int days) {
-    return 'In ${days}d';
-  }
-
-  @override
-  String get appearanceSetting => 'Appearance';
-
-  @override
-  String get themeSystem => 'System';
-
-  @override
-  String get themeLight => 'Light';
-
-  @override
-  String get themeDark => 'Dark';
-
-  @override
-  String get backupSubtitle => 'Export local database to JSON file';
-
-  @override
-  String get legalTitle => 'Terms & Privacy Disclaimer';
-
-  @override
-  String get legalSection1Title => '1. Offline-First Data Storage';
-
-  @override
-  String get legalSection1Body =>
-      'All vehicle logs, receipts, and reminders are stored locally on your device. GarageLog does not collect or upload your personal data to external servers.';
-
-  @override
-  String get legalSection2Title => '2. Limitation of Liability';
-
-  @override
-  String get legalSection2Body =>
-      'This application is provided \"AS-IS\" for personal record-keeping only. Users are solely responsible for verifying maintenance schedules, numbers, and backing up their data regularly.';
-
-  @override
-  String get iUnderstandButton => 'I Understand';
+  String get dueTodayStatus => 'Due today';
 
   @override
   String get catOilChange => 'Oil & Filter Change';

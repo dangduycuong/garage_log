@@ -144,7 +144,7 @@ class _AddEditVehicleScreenState extends State<AddEditVehicleScreen> {
               controller: _nameController,
               decoration: InputDecoration(
                 labelText: l10n.vehicleName,
-                hintText: 'e.g. Honda Civic, Ford F-150',
+                hintText: 'Honda Civic, Ford F-150...',
               ),
               textCapitalization: TextCapitalization.words,
               validator: (v) =>
@@ -189,12 +189,9 @@ class _AddEditVehicleScreenState extends State<AddEditVehicleScreen> {
                     items: [
                       DropdownMenuItem(
                         value: 'mi',
-                        child: Text(l10n.milesUnitLabel),
+                        child: Text(l10n.milesUnit),
                       ),
-                      DropdownMenuItem(
-                        value: 'km',
-                        child: Text(l10n.kmUnitLabel),
-                      ),
+                      DropdownMenuItem(value: 'km', child: Text(l10n.kmUnit)),
                     ],
                     onChanged: (val) {
                       if (val != null) setState(() => _distanceUnit = val);

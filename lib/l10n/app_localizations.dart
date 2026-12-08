@@ -276,11 +276,17 @@ abstract class AppLocalizations {
   /// **'Total Spent'**
   String get totalSpentStatLabel;
 
-  /// No description provided for @logsCountLabel.
+  /// No description provided for @logsCountSuffix.
   ///
   /// In en, this message translates to:
-  /// **'{count} logs'**
-  String logsCountLabel(int count);
+  /// **'logs'**
+  String get logsCountSuffix;
+
+  /// No description provided for @editTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editTooltip;
 
   /// No description provided for @tapToAddVehiclePhoto.
   ///
@@ -300,12 +306,6 @@ abstract class AppLocalizations {
   /// **'Choose from Gallery'**
   String get chooseFromGallery;
 
-  /// No description provided for @scanReceiptPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan / Take Receipt Photo'**
-  String get scanReceiptPhoto;
-
   /// No description provided for @deleteVehicleConfirm.
   ///
   /// In en, this message translates to:
@@ -318,23 +318,83 @@ abstract class AppLocalizations {
   /// **'Unit'**
   String get unitLabel;
 
-  /// No description provided for @milesUnitLabel.
+  /// No description provided for @milesUnit.
   ///
   /// In en, this message translates to:
   /// **'Miles (mi)'**
-  String get milesUnitLabel;
+  String get milesUnit;
 
-  /// No description provided for @kmUnitLabel.
+  /// No description provided for @kmUnit.
   ///
   /// In en, this message translates to:
   /// **'Km (km)'**
-  String get kmUnitLabel;
+  String get kmUnit;
 
-  /// No description provided for @proLimitMessage.
+  /// No description provided for @freePlanLimitMessage.
   ///
   /// In en, this message translates to:
   /// **'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.'**
-  String get proLimitMessage;
+  String get freePlanLimitMessage;
+
+  /// No description provided for @appearanceSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceSetting;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @exportBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Backup (JSON)'**
+  String get exportBackupTitle;
+
+  /// No description provided for @exportBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save local database to a JSON file'**
+  String get exportBackupSubtitle;
+
+  /// No description provided for @restoreBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore Backup (JSON)'**
+  String get restoreBackupTitle;
+
+  /// No description provided for @restoreBackupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import data from a GarageLog JSON file'**
+  String get restoreBackupSubtitle;
+
+  /// No description provided for @termsDisclaimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Privacy Disclaimer'**
+  String get termsDisclaimerTitle;
+
+  /// No description provided for @iUnderstandButton.
+  ///
+  /// In en, this message translates to:
+  /// **'I Understand'**
+  String get iUnderstandButton;
 
   /// No description provided for @categoryLabel.
   ///
@@ -354,12 +414,6 @@ abstract class AppLocalizations {
   /// **'Odometer'**
   String get odometerLabel;
 
-  /// No description provided for @deleteRecordConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this maintenance record permanently?'**
-  String get deleteRecordConfirm;
-
   /// No description provided for @noServiceLogsTitle.
   ///
   /// In en, this message translates to:
@@ -372,11 +426,41 @@ abstract class AppLocalizations {
   /// **'Record oil changes, tire rotations, and repairs to keep a complete history.'**
   String get noServiceLogsSubtitle;
 
-  /// No description provided for @serviceRecordsCount.
+  /// No description provided for @deleteRecordConfirm.
   ///
   /// In en, this message translates to:
-  /// **'{count} service records'**
-  String serviceRecordsCount(int count);
+  /// **'Delete this maintenance record permanently?'**
+  String get deleteRecordConfirm;
+
+  /// No description provided for @serviceRecordsSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'service records'**
+  String get serviceRecordsSuffix;
+
+  /// No description provided for @noRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Maintenance Reminders'**
+  String get noRemindersTitle;
+
+  /// No description provided for @noRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.'**
+  String get noRemindersSubtitle;
+
+  /// No description provided for @upcomingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'UPCOMING'**
+  String get upcomingSection;
+
+  /// No description provided for @completedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'COMPLETED'**
+  String get completedSection;
 
   /// No description provided for @vehicleLabel.
   ///
@@ -408,119 +492,17 @@ abstract class AppLocalizations {
   /// **'Please add a vehicle in My Garage first.'**
   String get addVehicleFirstWarning;
 
-  /// No description provided for @noRemindersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'No Maintenance Reminders'**
-  String get noRemindersTitle;
-
-  /// No description provided for @noRemindersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.'**
-  String get noRemindersSubtitle;
-
-  /// No description provided for @upcomingSection.
-  ///
-  /// In en, this message translates to:
-  /// **'UPCOMING ({count})'**
-  String upcomingSection(int count);
-
-  /// No description provided for @completedSection.
-  ///
-  /// In en, this message translates to:
-  /// **'COMPLETED ({count})'**
-  String completedSection(int count);
-
-  /// No description provided for @statusDone.
+  /// No description provided for @doneStatus.
   ///
   /// In en, this message translates to:
   /// **'Done'**
-  String get statusDone;
+  String get doneStatus;
 
-  /// No description provided for @statusOverdue.
-  ///
-  /// In en, this message translates to:
-  /// **'{days}d overdue'**
-  String statusOverdue(int days);
-
-  /// No description provided for @statusDueToday.
+  /// No description provided for @dueTodayStatus.
   ///
   /// In en, this message translates to:
   /// **'Due today'**
-  String get statusDueToday;
-
-  /// No description provided for @statusInDays.
-  ///
-  /// In en, this message translates to:
-  /// **'In {days}d'**
-  String statusInDays(int days);
-
-  /// No description provided for @appearanceSetting.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get appearanceSetting;
-
-  /// No description provided for @themeSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get themeSystem;
-
-  /// No description provided for @themeLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get themeLight;
-
-  /// No description provided for @themeDark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get themeDark;
-
-  /// No description provided for @backupSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Export local database to JSON file'**
-  String get backupSubtitle;
-
-  /// No description provided for @legalTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms & Privacy Disclaimer'**
-  String get legalTitle;
-
-  /// No description provided for @legalSection1Title.
-  ///
-  /// In en, this message translates to:
-  /// **'1. Offline-First Data Storage'**
-  String get legalSection1Title;
-
-  /// No description provided for @legalSection1Body.
-  ///
-  /// In en, this message translates to:
-  /// **'All vehicle logs, receipts, and reminders are stored locally on your device. GarageLog does not collect or upload your personal data to external servers.'**
-  String get legalSection1Body;
-
-  /// No description provided for @legalSection2Title.
-  ///
-  /// In en, this message translates to:
-  /// **'2. Limitation of Liability'**
-  String get legalSection2Title;
-
-  /// No description provided for @legalSection2Body.
-  ///
-  /// In en, this message translates to:
-  /// **'This application is provided \"AS-IS\" for personal record-keeping only. Users are solely responsible for verifying maintenance schedules, numbers, and backing up their data regularly.'**
-  String get legalSection2Body;
-
-  /// No description provided for @iUnderstandButton.
-  ///
-  /// In en, this message translates to:
-  /// **'I Understand'**
-  String get iUnderstandButton;
+  String get dueTodayStatus;
 
   /// No description provided for @catOilChange.
   ///

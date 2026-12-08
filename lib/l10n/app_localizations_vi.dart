@@ -98,9 +98,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get totalSpentStatLabel => 'Tổng chi phí';
 
   @override
-  String logsCountLabel(int count) {
-    return '$count lần ghi';
-  }
+  String get logsCountSuffix => 'lần';
+
+  @override
+  String get editTooltip => 'Chỉnh sửa';
 
   @override
   String get tapToAddVehiclePhoto => 'Chạm để thêm ảnh xe (Tùy chọn)';
@@ -112,48 +113,86 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chooseFromGallery => 'Chọn từ thư viện';
 
   @override
-  String get scanReceiptPhoto => 'Chụp ảnh hóa đơn';
-
-  @override
   String get deleteVehicleConfirm =>
-      'Xóa vĩnh viễn xe này cùng toàn bộ lịch sử bảo dưỡng?';
+      'Xóa vĩnh viễn xe này và toàn bộ lịch sử bảo dưỡng liên quan?';
 
   @override
   String get unitLabel => 'Đơn vị';
 
   @override
-  String get milesUnitLabel => 'Dặm (mi)';
+  String get milesUnit => 'Dặm (mi)';
 
   @override
-  String get kmUnitLabel => 'Km (km)';
+  String get kmUnit => 'Km (km)';
 
   @override
-  String get proLimitMessage =>
-      'Gói miễn phí giới hạn 1 xe. Nâng cấp lên GarageLog Pro để quản lý không giới hạn số xe và xuất báo cáo PDF.';
+  String get freePlanLimitMessage =>
+      'Bản miễn phí giới hạn 1 xe. Nâng cấp GarageLog Pro để quản lý không giới hạn xe và xuất báo cáo PDF.';
+
+  @override
+  String get appearanceSetting => 'Giao diện';
+
+  @override
+  String get themeSystem => 'Theo hệ thống';
+
+  @override
+  String get themeLight => 'Sáng';
+
+  @override
+  String get themeDark => 'Tối';
+
+  @override
+  String get exportBackupTitle => 'Xuất sao lưu (JSON)';
+
+  @override
+  String get exportBackupSubtitle => 'Lưu toàn bộ dữ liệu ra tệp JSON';
+
+  @override
+  String get restoreBackupTitle => 'Khôi phục dữ liệu (JSON)';
+
+  @override
+  String get restoreBackupSubtitle => 'Nhập dữ liệu từ tệp sao lưu GarageLog';
+
+  @override
+  String get termsDisclaimerTitle => 'Điều khoản & Miễn trừ trách nhiệm';
+
+  @override
+  String get iUnderstandButton => 'Tôi đã hiểu';
 
   @override
   String get categoryLabel => 'Hạng mục';
 
   @override
-  String get serviceTitleLabel => 'Tiêu đề bảo dưỡng';
+  String get serviceTitleLabel => 'Tên hạng mục bảo dưỡng';
 
   @override
   String get odometerLabel => 'Số ODO';
-
-  @override
-  String get deleteRecordConfirm => 'Xóa vĩnh viễn lần bảo dưỡng này?';
 
   @override
   String get noServiceLogsTitle => 'Chưa có lịch sử bảo dưỡng';
 
   @override
   String get noServiceLogsSubtitle =>
-      'Ghi lại các lần thay dầu, đảo lốp và sửa chữa để lưu trữ hồ sơ đầy đủ cho xe.';
+      'Ghi lại các lần thay dầu, đảo lốp và sửa chữa để lưu trữ hồ sơ xe đầy đủ.';
 
   @override
-  String serviceRecordsCount(int count) {
-    return '$count lần bảo dưỡng';
-  }
+  String get deleteRecordConfirm => 'Xóa vĩnh viễn lần bảo dưỡng này?';
+
+  @override
+  String get serviceRecordsSuffix => 'lần bảo dưỡng';
+
+  @override
+  String get noRemindersTitle => 'Chưa có nhắc lịch bảo dưỡng';
+
+  @override
+  String get noRemindersSubtitle =>
+      'Đặt lịch nhắc thay dầu, đăng kiểm hoặc đảo lốp sắp tới để không bao giờ bỏ lỡ.';
+
+  @override
+  String get upcomingSection => 'SẮP TỚI';
+
+  @override
+  String get completedSection => 'ĐÃ HOÀN THÀNH';
 
   @override
   String get vehicleLabel => 'Chọn xe';
@@ -172,78 +211,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Vui lòng thêm ít nhất một xe trong Nhà xe trước.';
 
   @override
-  String get noRemindersTitle => 'Chưa có nhắc nhở nào';
+  String get doneStatus => 'Hoàn thành';
 
   @override
-  String get noRemindersSubtitle =>
-      'Đặt lịch nhắc thay dầu, đăng kiểm hoặc bảo dưỡng định kỳ để không bỏ lỡ lịch chăm sóc xe.';
-
-  @override
-  String upcomingSection(int count) {
-    return 'SẮP TỚI ($count)';
-  }
-
-  @override
-  String completedSection(int count) {
-    return 'ĐÃ HOÀN THÀNH ($count)';
-  }
-
-  @override
-  String get statusDone => 'Hoàn tất';
-
-  @override
-  String statusOverdue(int days) {
-    return 'Quá hạn $days ngày';
-  }
-
-  @override
-  String get statusDueToday => 'Đến hạn hôm nay';
-
-  @override
-  String statusInDays(int days) {
-    return 'Còn $days ngày';
-  }
-
-  @override
-  String get appearanceSetting => 'Giao diện';
-
-  @override
-  String get themeSystem => 'Theo hệ thống';
-
-  @override
-  String get themeLight => 'Sáng';
-
-  @override
-  String get themeDark => 'Tối';
-
-  @override
-  String get backupSubtitle => 'Xuất dữ liệu nội bộ ra tệp JSON';
-
-  @override
-  String get legalTitle => 'Điều khoản & Miễn trừ trách nhiệm';
-
-  @override
-  String get legalSection1Title => '1. Lưu trữ dữ liệu hoàn toàn Offline';
-
-  @override
-  String get legalSection1Body =>
-      'Mọi nhật ký xe, hóa đơn và lịch nhắc đều được lưu cục bộ trên thiết bị của bạn. GarageLog không thu thập hay tải dữ liệu cá nhân lên máy chủ bên ngoài.';
-
-  @override
-  String get legalSection2Title => '2. Giới hạn trách nhiệm';
-
-  @override
-  String get legalSection2Body =>
-      'Ứng dụng được cung cấp theo nguyên trạng nhằm mục đích ghi chép cá nhân. Người dùng tự chịu trách nhiệm kiểm tra lịch bảo dưỡng, số liệu và sao lưu dữ liệu định kỳ.';
-
-  @override
-  String get iUnderstandButton => 'Tôi đã hiểu';
+  String get dueTodayStatus => 'Đến hạn hôm nay';
 
   @override
   String get catOilChange => 'Thay dầu & Lọc nhớt';
 
   @override
-  String get catTires => 'Lốp & Cân chỉnh thước lái';
+  String get catTires => 'Lốp xe & Cân chỉnh thước lái';
 
   @override
   String get catBrakes => 'Má phanh & Đĩa phanh';
@@ -261,7 +238,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catEngine => 'Động cơ & Hộp số';
 
   @override
-  String get catInspection => 'Đăng kiểm & Phí đường bộ';
+  String get catInspection => 'Đăng kiểm & Bảo hiểm';
 
   @override
   String get catOther => 'Sửa chữa / Nâng cấp khác';

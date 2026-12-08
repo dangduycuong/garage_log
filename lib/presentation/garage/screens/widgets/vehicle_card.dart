@@ -82,7 +82,7 @@ class VehicleCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      '${l10n.logsCountLabel(summary.recordCount)} • ${CurrencyFormatter.format(summary.totalSpent)}',
+                      '${summary.recordCount} ${l10n.logsCountSuffix} • ${CurrencyFormatter.format(summary.totalSpent)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -96,7 +96,7 @@ class VehicleCard extends StatelessWidget {
               IconButton(
                 onPressed: onEdit,
                 icon: const Icon(Icons.edit_outlined),
-                tooltip: l10n.editVehicle,
+                tooltip: l10n.editTooltip,
               ),
             ],
           ),

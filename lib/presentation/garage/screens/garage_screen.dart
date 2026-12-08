@@ -51,9 +51,7 @@ class GarageScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.upgradePro),
-        content: const Text(
-          'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.',
-        ),
+        content: Text(l10n.freePlanLimitMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),

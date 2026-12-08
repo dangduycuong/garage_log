@@ -49,22 +49,22 @@ class SettingsScreen extends StatelessWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const Icon(Icons.brightness_6_outlined),
-                      title: const Text('Appearance'),
+                      title: Text(l10n.appearanceSetting),
                       trailing: DropdownButton<ThemeMode>(
                         value: state.themeMode,
                         underline: const SizedBox.shrink(),
-                        items: const [
+                        items: [
                           DropdownMenuItem(
                             value: ThemeMode.system,
-                            child: Text('System'),
+                            child: Text(l10n.themeSystem),
                           ),
                           DropdownMenuItem(
                             value: ThemeMode.light,
-                            child: Text('Light'),
+                            child: Text(l10n.themeLight),
                           ),
                           DropdownMenuItem(
                             value: ThemeMode.dark,
-                            child: Text('Dark'),
+                            child: Text(l10n.themeDark),
                           ),
                         ],
                         onChanged: (mode) {
