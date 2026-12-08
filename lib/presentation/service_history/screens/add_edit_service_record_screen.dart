@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:garage_log/core/constants/maintenance_categories.dart';
+import 'package:garage_log/core/utils/category_l10n_helper.dart';
 import 'package:garage_log/core/utils/date_helper.dart';
 import 'package:garage_log/core/utils/validators.dart';
 import 'package:garage_log/core/widgets/primary_button.dart';
@@ -31,6 +32,7 @@ class _AddEditServiceRecordScreenState
   late DateTime _serviceDate;
   String? _receiptPath;
   bool _isSaving = false;
+  bool _didInitLocalizedTitle = false;
 
   bool get _isEditing => widget.record != null;
 
@@ -41,9 +43,7 @@ class _AddEditServiceRecordScreenState
     final vehicle = context.read<ServiceHistoryCubit>().state.vehicle;
 
     _categoryId = r?.categoryId ?? MaintenanceCategories.all.first.id;
-    _titleController = TextEditingController(
-      text: r?.title ?? MaintenanceCategories.all.first.label,
-    );
+    _titleController = TextEditingController(text: r?.title ?? '');
     _odometerController = TextEditingController(
       text: (r?.odometer ?? vehicle.currentOdometer).toString(),
     );
@@ -53,6 +53,16 @@ class _AddEditServiceRecordScreenState
     _notesController = TextEditingController(text: r?.notes ?? '');
     _serviceDate = r?.serviceDate ?? DateTime.now();
     _receiptPath = r?.receiptPath;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didInitLocalizedTitle && !_isEditing) {
+      final l10n = AppLocalizations.of(context);
+      _titleController.text = CategoryL10nHelper.getLabel(l10n, _categoryId);
+      _didInitLocalizedTitle = true;
+    }
   }
 
   @override
@@ -117,7 +127,7 @@ class _AddEditServiceRecordScreenState
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.deleteButton),
-        content: const Text('Delete this maintenance record permanently?'),
+        content: Text(l10n.deleteRecordConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -150,6 +160,7 @@ class _AddEditServiceRecordScreenState
             IconButton(
               onPressed: _handleDelete,
               icon: const Icon(Icons.delete_outline),
+              tooltip: l10n.deleteButton,
             ),
         ],
       ),
@@ -160,7 +171,8 @@ class _AddEditServiceRecordScreenState
           children: [
             DropdownButtonFormField<String>(
               initialValue: _categoryId,
-              decoration: const InputDecoration(labelText: 'Category'),
+              isExpanded: true,
+              decoration: InputDecoration(labelText: l10n.categoryLabel),
               items: MaintenanceCategories.all.map((cat) {
                 return DropdownMenuItem(
                   value: cat.id,
@@ -168,7 +180,12 @@ class _AddEditServiceRecordScreenState
                     children: [
                       Icon(cat.icon, size: 18),
                       const SizedBox(width: 8),
-                      Text(cat.label),
+                      Expanded(
+                        child: Text(
+                          CategoryL10nHelper.getLabel(l10n, cat.id),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
                     ],
                   ),
                 );
@@ -178,8 +195,10 @@ class _AddEditServiceRecordScreenState
                 setState(() {
                   _categoryId = val;
                   if (!_isEditing) {
-                    _titleController.text = MaintenanceCategories.findById(val)
-                        .label;
+                    _titleController.text = CategoryL10nHelper.getLabel(
+                      l10n,
+                      val,
+                    );
                   }
                 });
               },
@@ -187,9 +206,9 @@ class _AddEditServiceRecordScreenState
             const SizedBox(height: 14),
             TextFormField(
               controller: _titleController,
-              decoration: const InputDecoration(labelText: 'Service Title'),
+              decoration: InputDecoration(labelText: l10n.serviceTitleLabel),
               validator: (v) =>
-                  Validators.requiredText(v, fieldName: 'Service Title'),
+                  Validators.requiredText(v, fieldName: l10n.serviceTitleLabel),
             ),
             const SizedBox(height: 14),
             InkWell(
@@ -210,11 +229,14 @@ class _AddEditServiceRecordScreenState
                   child: TextFormField(
                     controller: _odometerController,
                     decoration: InputDecoration(
-                      labelText: 'Odometer (${vehicle.distanceUnit})',
+                      labelText:
+                          '${l10n.odometerLabel} (${vehicle.distanceUnit})',
                     ),
                     keyboardType: TextInputType.number,
-                    validator: (v) =>
-                        Validators.nonNegativeInt(v, fieldName: 'Odometer'),
+                    validator: (v) => Validators.nonNegativeInt(
+                      v,
+                      fieldName: l10n.odometerLabel,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -240,10 +262,7 @@ class _AddEditServiceRecordScreenState
             const SizedBox(height: 14),
             TextFormField(
               controller: _notesController,
-              decoration: InputDecoration(
-                labelText: l10n.serviceNotes,
-                hintText: 'Oil viscosity, part numbers, shop name...',
-              ),
+              decoration: InputDecoration(labelText: l10n.serviceNotes),
               maxLines: 3,
             ),
             const SizedBox(height: 16),

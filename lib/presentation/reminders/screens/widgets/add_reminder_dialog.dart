@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:garage_log/core/constants/maintenance_categories.dart';
+import 'package:garage_log/core/utils/category_l10n_helper.dart';
 import 'package:garage_log/core/utils/date_helper.dart';
 import 'package:garage_log/core/utils/validators.dart';
 import 'package:garage_log/data/models/vehicle_model.dart';
@@ -34,17 +35,29 @@ class _AddReminderDialogState extends State<AddReminderDialog> {
   late final TextEditingController _odometerController;
   late DateTime _dueDate;
   bool _isSaving = false;
+  bool _didInitLocalizedTitle = false;
 
   @override
   void initState() {
     super.initState();
     _selectedVehicleId = widget.vehicles.first.id;
     _selectedCategoryId = MaintenanceCategories.all.first.id;
-    _titleController = TextEditingController(
-      text: MaintenanceCategories.all.first.label,
-    );
+    _titleController = TextEditingController();
     _odometerController = TextEditingController();
     _dueDate = DateHelper.addMonths(DateTime.now(), 6);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didInitLocalizedTitle) {
+      final l10n = AppLocalizations.of(context);
+      _titleController.text = CategoryL10nHelper.getLabel(
+        l10n,
+        _selectedCategoryId,
+      );
+      _didInitLocalizedTitle = true;
+    }
   }
 
   @override
@@ -101,7 +114,7 @@ class _AddReminderDialogState extends State<AddReminderDialog> {
               DropdownButtonFormField<String>(
                 initialValue: _selectedVehicleId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Vehicle'),
+                decoration: InputDecoration(labelText: l10n.vehicleLabel),
                 items: widget.vehicles.map((v) {
                   return DropdownMenuItem(
                     value: v.id,
@@ -119,36 +132,43 @@ class _AddReminderDialogState extends State<AddReminderDialog> {
               DropdownButtonFormField<String>(
                 initialValue: _selectedCategoryId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Category'),
+                decoration: InputDecoration(labelText: l10n.categoryLabel),
                 items: MaintenanceCategories.all.map((cat) {
                   return DropdownMenuItem(
                     value: cat.id,
-                    child: Text(cat.label, overflow: TextOverflow.ellipsis),
+                    child: Text(
+                      CategoryL10nHelper.getLabel(l10n, cat.id),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   );
                 }).toList(),
                 onChanged: (val) {
                   if (val == null) return;
                   setState(() {
                     _selectedCategoryId = val;
-                    _titleController.text = MaintenanceCategories.findById(val)
-                        .label;
+                    _titleController.text = CategoryL10nHelper.getLabel(
+                      l10n,
+                      val,
+                    );
                   });
                 },
               ),
               const SizedBox(height: 12),
               TextFormField(
                 controller: _titleController,
-                decoration: const InputDecoration(labelText: 'Reminder Title'),
-                validator: (v) =>
-                    Validators.requiredText(v, fieldName: 'Title'),
+                decoration: InputDecoration(labelText: l10n.reminderTitleLabel),
+                validator: (v) => Validators.requiredText(
+                  v,
+                  fieldName: l10n.reminderTitleLabel,
+                ),
               ),
               const SizedBox(height: 12),
               InkWell(
                 onTap: _pickDueDate,
                 child: InputDecorator(
-                  decoration: const InputDecoration(
-                    labelText: 'Due Date',
-                    suffixIcon: Icon(Icons.event_outlined),
+                  decoration: InputDecoration(
+                    labelText: l10n.dueDateLabel,
+                    suffixIcon: const Icon(Icons.event_outlined),
                   ),
                   child: Text(DateHelper.formatDisplay(_dueDate)),
                 ),
@@ -156,13 +176,13 @@ class _AddReminderDialogState extends State<AddReminderDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _odometerController,
-                decoration: const InputDecoration(
-                  labelText: 'Target Odometer (Optional)',
+                decoration: InputDecoration(
+                  labelText: l10n.targetOdometerOptional,
                 ),
                 keyboardType: TextInputType.number,
                 validator: (v) => Validators.nonNegativeInt(
                   v,
-                  fieldName: 'Target Odometer',
+                  fieldName: l10n.targetOdometerOptional,
                   isRequired: false,
                 ),
               ),

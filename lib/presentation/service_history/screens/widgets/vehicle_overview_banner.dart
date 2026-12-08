@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:garage_log/core/utils/currency_formatter.dart';
 import 'package:garage_log/data/models/vehicle_model.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 
 class VehicleOverviewBanner extends StatelessWidget {
   final VehicleModel vehicle;
@@ -17,6 +18,7 @@ class VehicleOverviewBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final hasPlate =
         vehicle.licensePlate != null && vehicle.licensePlate!.trim().isNotEmpty;
 
@@ -61,7 +63,7 @@ class VehicleOverviewBanner extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Odometer: ${CurrencyFormatter.formatDistance(vehicle.currentOdometer, unit: vehicle.distanceUnit)}',
+              '${l10n.odometerLabel}: ${CurrencyFormatter.formatDistance(vehicle.currentOdometer, unit: vehicle.distanceUnit)}',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -71,7 +73,7 @@ class VehicleOverviewBanner extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '$recordCount service records',
+                  '$recordCount ${l10n.serviceRecordsSuffix}',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),

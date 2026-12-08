@@ -12,17 +12,15 @@ class RemindersScreen extends StatelessWidget {
   const RemindersScreen({super.key});
 
   Future<void> _openAddDialog(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
     final reminderCubit = context.read<ReminderCubit>();
     await reminderCubit.loadReminders();
     if (!context.mounted) return;
 
     final vehicles = reminderCubit.state.vehicleMap.values.toList();
     if (vehicles.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please add a vehicle in My Garage first.'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.addVehicleFirstWarning)));
       return;
     }
 
@@ -61,8 +59,8 @@ class RemindersScreen extends StatelessWidget {
           if (state.reminders.isEmpty) {
             return EmptyStateWidget(
               icon: Icons.notifications_none_outlined,
-              title: 'No Maintenance Reminders',
-              subtitle: 'Schedule upcoming oil changes, inspections, or tire rotations so you never miss a service.',
+              title: l10n.noRemindersTitle,
+              subtitle: l10n.noRemindersSubtitle,
               actionLabel: l10n.addReminder,
               onAction: () => _openAddDialog(context),
             );
@@ -78,7 +76,7 @@ class RemindersScreen extends StatelessWidget {
               children: [
                 if (state.activeReminders.isNotEmpty) ...[
                   Text(
-                    'UPCOMING (${state.activeReminders.length})',
+                    '${l10n.upcomingSection} (${state.activeReminders.length})',
                     style: Theme.of(context).textTheme.labelMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
@@ -95,7 +93,7 @@ class RemindersScreen extends StatelessWidget {
                 if (state.completedReminders.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   Text(
-                    'COMPLETED (${state.completedReminders.length})',
+                    '${l10n.completedSection} (${state.completedReminders.length})',
                     style: Theme.of(context).textTheme.labelMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
