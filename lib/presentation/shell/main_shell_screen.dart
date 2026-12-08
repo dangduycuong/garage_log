@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:garage_log/core/widgets/empty_state_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:garage_log/l10n/app_localizations.dart';
 import 'package:garage_log/presentation/garage/screens/garage_screen.dart';
+import 'package:garage_log/presentation/reminders/cubit/reminder_cubit.dart';
+import 'package:garage_log/presentation/reminders/screens/reminders_screen.dart';
 import 'package:garage_log/presentation/settings/screens/settings_screen.dart';
 
 class MainShellScreen extends StatefulWidget {
@@ -18,17 +20,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    final List<Widget> pages = [
-      const GarageScreen(),
-      Scaffold(
-        appBar: AppBar(title: Text(l10n.remindersTitle)),
-        body: EmptyStateWidget(
-          icon: Icons.notifications_none_outlined,
-          title: l10n.remindersTitle,
-          subtitle: l10n.addReminder,
-        ),
-      ),
-      const SettingsScreen(),
+    const List<Widget> pages = [
+      GarageScreen(),
+      RemindersScreen(),
+      SettingsScreen(),
     ];
 
     return Scaffold(
@@ -37,6 +32,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) {
           setState(() => _currentIndex = index);
+          if (index == 1) {
+            context.read<ReminderCubit>().loadReminders();
+          }
         },
         destinations: [
           NavigationDestination(
