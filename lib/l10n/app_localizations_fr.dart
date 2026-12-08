@@ -98,9 +98,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get totalSpentStatLabel => 'Total dépensé';
 
   @override
-  String logsCountLabel(int count) {
-    return '$count entrées';
-  }
+  String get logsCountSuffix => 'entrées';
+
+  @override
+  String get editTooltip => 'Modifier';
 
   @override
   String get tapToAddVehiclePhoto =>
@@ -113,24 +114,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chooseFromGallery => 'Choisir dans la galerie';
 
   @override
-  String get scanReceiptPhoto => 'Photographier le reçu';
-
-  @override
   String get deleteVehicleConfirm =>
-      'Supprimer définitivement ce véhicule et tout son historique ?';
+      'Supprimer définitivement ce véhicule et tout son historique d\'entretien ?';
 
   @override
   String get unitLabel => 'Unité';
 
   @override
-  String get milesUnitLabel => 'Miles (mi)';
+  String get milesUnit => 'Miles (mi)';
 
   @override
-  String get kmUnitLabel => 'Km (km)';
+  String get kmUnit => 'Km (km)';
 
   @override
-  String get proLimitMessage =>
-      'La version gratuite inclut 1 véhicule. Passez à GarageLog Pro pour gérer un nombre illimité de véhicules et exporter des rapports PDF.';
+  String get freePlanLimitMessage =>
+      'La version gratuite inclut 1 véhicule. Passez à GarageLog Pro pour gérer des véhicules illimités et exporter des rapports PDF.';
+
+  @override
+  String get appearanceSetting => 'Apparence';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeLight => 'Clair';
+
+  @override
+  String get themeDark => 'Sombre';
+
+  @override
+  String get exportBackupTitle => 'Exporter la sauvegarde (JSON)';
+
+  @override
+  String get exportBackupSubtitle =>
+      'Enregistrer la base de données dans un fichier JSON';
+
+  @override
+  String get restoreBackupTitle => 'Restaurer la sauvegarde (JSON)';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Importer les données depuis un fichier GarageLog';
+
+  @override
+  String get termsDisclaimerTitle => 'Conditions et avis de non-responsabilité';
+
+  @override
+  String get iUnderstandButton => 'J\'ai compris';
 
   @override
   String get categoryLabel => 'Catégorie';
@@ -142,19 +172,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get odometerLabel => 'Kilométrage';
 
   @override
-  String get deleteRecordConfirm => 'Supprimer définitivement cet entretien ?';
-
-  @override
-  String get noServiceLogsTitle => 'Aucun entretien enregistré';
+  String get noServiceLogsTitle => 'Aucun historique d\'entretien';
 
   @override
   String get noServiceLogsSubtitle =>
       'Enregistrez vos vidanges, pneus et réparations pour conserver un historique complet.';
 
   @override
-  String serviceRecordsCount(int count) {
-    return '$count entretiens';
-  }
+  String get deleteRecordConfirm => 'Supprimer définitivement cet entretien ?';
+
+  @override
+  String get serviceRecordsSuffix => 'entretiens';
+
+  @override
+  String get noRemindersTitle => 'Aucun rappel d\'entretien';
+
+  @override
+  String get noRemindersSubtitle =>
+      'Planifiez vos prochaines vidanges ou révisions pour ne rien oublier.';
+
+  @override
+  String get upcomingSection => 'À VENIR';
+
+  @override
+  String get completedSection => 'TERMINÉS';
 
   @override
   String get vehicleLabel => 'Véhicule';
@@ -173,72 +214,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Veuillez d\'abord ajouter un véhicule dans Mon Garage.';
 
   @override
-  String get noRemindersTitle => 'Aucun rappel d\'entretien';
+  String get doneStatus => 'Terminé';
 
   @override
-  String get noRemindersSubtitle =>
-      'Planifiez vos prochaines vidanges ou révisions pour ne manquer aucun entretien.';
-
-  @override
-  String upcomingSection(int count) {
-    return 'À VENIR ($count)';
-  }
-
-  @override
-  String completedSection(int count) {
-    return 'TERMINÉS ($count)';
-  }
-
-  @override
-  String get statusDone => 'Terminé';
-
-  @override
-  String statusOverdue(int days) {
-    return 'En retard de ${days}j';
-  }
-
-  @override
-  String get statusDueToday => 'Aujourd\'hui';
-
-  @override
-  String statusInDays(int days) {
-    return 'Dans ${days}j';
-  }
-
-  @override
-  String get appearanceSetting => 'Apparence';
-
-  @override
-  String get themeSystem => 'Système';
-
-  @override
-  String get themeLight => 'Clair';
-
-  @override
-  String get themeDark => 'Sombre';
-
-  @override
-  String get backupSubtitle => 'Exporter la base de données en fichier JSON';
-
-  @override
-  String get legalTitle => 'Conditions et confidentialité';
-
-  @override
-  String get legalSection1Title => '1. Stockage hors ligne';
-
-  @override
-  String get legalSection1Body =>
-      'Tous les journaux, reçus et rappels sont stockés localement sur votre appareil. GarageLog ne collecte ni ne transfère vos données personnelles vers des serveurs externes.';
-
-  @override
-  String get legalSection2Title => '2. Limitation de responsabilité';
-
-  @override
-  String get legalSection2Body =>
-      'Cette application est fournie « en l\'état » à des fins de suivi personnel uniquement. Les utilisateurs sont seuls responsables de la vérification des échéances et de la sauvegarde régulière de leurs données.';
-
-  @override
-  String get iUnderstandButton => 'J\'ai compris';
+  String get dueTodayStatus => 'Aujourd\'hui';
 
   @override
   String get catOilChange => 'Vidange et filtre à huile';
@@ -250,7 +229,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catBrakes => 'Plaquettes et disques de frein';
 
   @override
-  String get catBattery => 'Batterie et électricité';
+  String get catBattery => 'Batterie et système électrique';
 
   @override
   String get catFluids => 'Liquide de refroidissement et fluides';
@@ -262,8 +241,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catEngine => 'Moteur et transmission';
 
   @override
-  String get catInspection => 'Contrôle technique';
+  String get catInspection => 'Contrôle technique et immatriculation';
 
   @override
-  String get catOther => 'Autre réparation / amélioration';
+  String get catOther => 'Autre réparation / Amélioration';
 }

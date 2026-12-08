@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:garage_log/core/utils/share_origin_helper.dart';
+import 'package:garage_log/l10n/app_localizations.dart';
 import 'package:garage_log/presentation/garage/cubit/garage_cubit.dart';
 import 'package:garage_log/presentation/reminders/cubit/reminder_cubit.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_cubit.dart';
@@ -25,6 +26,7 @@ class BackupSectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final cubit = context.read<SettingsCubit>();
 
     return Card(
@@ -33,8 +35,8 @@ class BackupSectionCard extends StatelessWidget {
           Builder(
             builder: (tileContext) => ListTile(
               leading: const Icon(Icons.upload_file_outlined),
-              title: const Text('Export Backup (JSON)'),
-              subtitle: const Text('Save local database to a JSON file'),
+              title: Text(l10n.exportBackupTitle),
+              subtitle: Text(l10n.exportBackupSubtitle),
               trailing: isLoading
                   ? const SizedBox(
                       width: 20,
@@ -53,15 +55,15 @@ class BackupSectionCard extends StatelessWidget {
           const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.restore_outlined),
-            title: const Text('Restore Backup (JSON)'),
-            subtitle: const Text('Import data from a GarageLog JSON file'),
+            title: Text(l10n.restoreBackupTitle),
+            subtitle: Text(l10n.restoreBackupSubtitle),
             trailing: const Icon(Icons.folder_open_outlined),
             onTap: isLoading ? null : () => _handleRestore(context),
           ),
           const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.gavel_outlined),
-            title: const Text('Terms & Privacy Disclaimer'),
+            title: Text(l10n.termsDisclaimerTitle),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => showDialog<void>(
               context: context,

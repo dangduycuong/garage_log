@@ -95,12 +95,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get servicesStatLabel => 'Servicios';
 
   @override
-  String get totalSpentStatLabel => 'Total gastado';
+  String get totalSpentStatLabel => 'Gasto total';
 
   @override
-  String logsCountLabel(int count) {
-    return '$count registros';
-  }
+  String get logsCountSuffix => 'registros';
+
+  @override
+  String get editTooltip => 'Editar';
 
   @override
   String get tapToAddVehiclePhoto =>
@@ -113,24 +114,52 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chooseFromGallery => 'Elegir de la galería';
 
   @override
-  String get scanReceiptPhoto => 'Tomar foto del recibo';
-
-  @override
   String get deleteVehicleConfirm =>
-      '¿Eliminar permanentemente este vehículo y todo su historial de mantenimiento?';
+      '¿Eliminar permanentemente este vehículo y todo su historial?';
 
   @override
   String get unitLabel => 'Unidad';
 
   @override
-  String get milesUnitLabel => 'Millas (mi)';
+  String get milesUnit => 'Millas (mi)';
 
   @override
-  String get kmUnitLabel => 'Km (km)';
+  String get kmUnit => 'Km (km)';
 
   @override
-  String get proLimitMessage =>
-      'El plan gratuito incluye 1 vehículo. Actualiza a GarageLog Pro para gestionar vehículos ilimitados y exportar informes PDF.';
+  String get freePlanLimitMessage =>
+      'El plan gratuito incluye 1 vehículo. Actualiza a GarageLog Pro para vehículos ilimitados y exportar PDF.';
+
+  @override
+  String get appearanceSetting => 'Apariencia';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get exportBackupTitle => 'Exportar copia (JSON)';
+
+  @override
+  String get exportBackupSubtitle => 'Guardar base de datos en un archivo JSON';
+
+  @override
+  String get restoreBackupTitle => 'Restaurar copia (JSON)';
+
+  @override
+  String get restoreBackupSubtitle =>
+      'Importar datos desde un archivo de GarageLog';
+
+  @override
+  String get termsDisclaimerTitle => 'Términos y exención de responsabilidad';
+
+  @override
+  String get iUnderstandButton => 'Entendido';
 
   @override
   String get categoryLabel => 'Categoría';
@@ -142,20 +171,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get odometerLabel => 'Kilometraje';
 
   @override
-  String get deleteRecordConfirm =>
-      '¿Eliminar permanentemente este registro de mantenimiento?';
-
-  @override
   String get noServiceLogsTitle => 'Sin registros de servicio';
 
   @override
   String get noServiceLogsSubtitle =>
-      'Registra cambios de aceite, rotación de neumáticos y reparaciones para mantener un historial completo.';
+      'Registra cambios de aceite, neumáticos y reparaciones para mantener un historial completo.';
 
   @override
-  String serviceRecordsCount(int count) {
-    return '$count registros de servicio';
-  }
+  String get deleteRecordConfirm => '¿Eliminar permanentemente este registro?';
+
+  @override
+  String get serviceRecordsSuffix => 'registros';
+
+  @override
+  String get noRemindersTitle => 'Sin recordatorios';
+
+  @override
+  String get noRemindersSubtitle =>
+      'Programa próximos cambios de aceite o revisiones para no olvidar ningún servicio.';
+
+  @override
+  String get upcomingSection => 'PRÓXIMOS';
+
+  @override
+  String get completedSection => 'COMPLETADOS';
 
   @override
   String get vehicleLabel => 'Vehículo';
@@ -171,75 +210,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get addVehicleFirstWarning =>
-      'Por favor, agrega primero un vehículo en Mi Garaje.';
+      'Por favor agrega primero un vehículo en Mi Garaje.';
 
   @override
-  String get noRemindersTitle => 'Sin recordatorios';
+  String get doneStatus => 'Hecho';
 
   @override
-  String get noRemindersSubtitle =>
-      'Programa próximos cambios de aceite o revisiones para no olvidar ningún mantenimiento.';
-
-  @override
-  String upcomingSection(int count) {
-    return 'PRÓXIMOS ($count)';
-  }
-
-  @override
-  String completedSection(int count) {
-    return 'COMPLETADOS ($count)';
-  }
-
-  @override
-  String get statusDone => 'Listo';
-
-  @override
-  String statusOverdue(int days) {
-    return 'Vencido hace ${days}d';
-  }
-
-  @override
-  String get statusDueToday => 'Vence hoy';
-
-  @override
-  String statusInDays(int days) {
-    return 'En ${days}d';
-  }
-
-  @override
-  String get appearanceSetting => 'Apariencia';
-
-  @override
-  String get themeSystem => 'Sistema';
-
-  @override
-  String get themeLight => 'Claro';
-
-  @override
-  String get themeDark => 'Oscuro';
-
-  @override
-  String get backupSubtitle => 'Exportar base de datos local a archivo JSON';
-
-  @override
-  String get legalTitle => 'Términos y privacidad';
-
-  @override
-  String get legalSection1Title => '1. Almacenamiento sin conexión';
-
-  @override
-  String get legalSection1Body =>
-      'Todos los registros, recibos y recordatorios se guardan localmente en tu dispositivo. GarageLog no recopila ni sube tus datos personales a servidores externos.';
-
-  @override
-  String get legalSection2Title => '2. Limitación de responsabilidad';
-
-  @override
-  String get legalSection2Body =>
-      'Esta aplicación se proporciona «tal cual» solo para registro personal. Los usuarios son los únicos responsables de verificar los plazos de mantenimiento y respaldar sus datos regularmente.';
-
-  @override
-  String get iUnderstandButton => 'Entendido';
+  String get dueTodayStatus => 'Vence hoy';
 
   @override
   String get catOilChange => 'Cambio de aceite y filtro';
@@ -254,7 +231,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catBattery => 'Batería y sistema eléctrico';
 
   @override
-  String get catFluids => 'Refrigerante y líquidos';
+  String get catFluids => 'Refrigerante y fluidos';
 
   @override
   String get catFilters => 'Filtros de aire y cabina';
@@ -266,5 +243,5 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catInspection => 'Inspección técnica y registro';
 
   @override
-  String get catOther => 'Otra reparación / mejora';
+  String get catOther => 'Otra reparación / Mejora';
 }
