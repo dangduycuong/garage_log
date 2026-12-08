@@ -5,8 +5,8 @@ class AppConstants {
   static const String databaseName = 'garage_log.db';
   static const int databaseVersion = 1;
 
-  // Giới hạn gói miễn phí (Monetization)
-  static const int freeVehicleLimit = 1;
+  // Giới hạn gói miễn phí (Monetization - cho phép tối đa 3 xe miễn phí)
+  static const int freeVehicleLimit = 3;
 
   // Giá tham khảo hiển thị mặc định (sẽ đồng bộ với Store khi tích hợp IAP)
   static const String defaultLifetimePrice = '\$14.99';

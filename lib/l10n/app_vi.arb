@@ -38,7 +38,7 @@
   "unitLabel": "Đơn vị",
   "milesUnit": "Dặm (mi)",
   "kmUnit": "Km (km)",
-  "freePlanLimitMessage": "Bản miễn phí giới hạn 1 xe. Nâng cấp GarageLog Pro để quản lý không giới hạn xe và xuất báo cáo PDF.",
+  "freePlanLimitMessage": "Bản miễn phí hỗ trợ tối đa 3 xe. Nâng cấp GarageLog Pro để quản lý không giới hạn số lượng xe.",
   "appearanceSetting": "Giao diện",
   "themeSystem": "Theo hệ thống",
   "themeLight": "Sáng",

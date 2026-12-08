@@ -333,7 +333,7 @@ abstract class AppLocalizations {
   /// No description provided for @freePlanLimitMessage.
   ///
   /// In en, this message translates to:
-  /// **'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.'**
+  /// **'Free plan includes up to 3 vehicles. Upgrade to GarageLog Pro to manage unlimited vehicles and support future updates.'**
   String get freePlanLimitMessage;
 
   /// No description provided for @appearanceSetting.

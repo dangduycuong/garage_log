@@ -38,7 +38,7 @@
   "unitLabel": "Unit",
   "milesUnit": "Miles (mi)",
   "kmUnit": "Km (km)",
-  "freePlanLimitMessage": "Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.",
+  "freePlanLimitMessage": "Free plan includes up to 3 vehicles. Upgrade to GarageLog Pro to manage unlimited vehicles and support future updates.",
   "appearanceSetting": "Appearance",
   "themeSystem": "System",
   "themeLight": "Light",

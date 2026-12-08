@@ -127,7 +127,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get freePlanLimitMessage =>
-      'Free plan includes 1 vehicle. Upgrade to GarageLog Pro to manage unlimited vehicles and export PDF reports.';
+      'Free plan includes up to 3 vehicles. Upgrade to GarageLog Pro to manage unlimited vehicles and support future updates.';
 
   @override
   String get appearanceSetting => 'Appearance';

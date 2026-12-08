@@ -127,7 +127,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get freePlanLimitMessage =>
-      'Bản miễn phí giới hạn 1 xe. Nâng cấp GarageLog Pro để quản lý không giới hạn xe và xuất báo cáo PDF.';
+      'Bản miễn phí hỗ trợ tối đa 3 xe. Nâng cấp GarageLog Pro để quản lý không giới hạn số lượng xe.';
 
   @override
   String get appearanceSetting => 'Giao diện';
