@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:garage_log/core/utils/locale_helper.dart';
-import 'package:garage_log/core/utils/share_origin_helper.dart';
 import 'package:garage_log/l10n/app_localizations.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_cubit.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_state.dart';
+import 'package:garage_log/presentation/settings/screens/widgets/backup_section_card.dart';
 import 'package:garage_log/presentation/settings/screens/widgets/language_selector_dialog.dart';
-import 'package:garage_log/presentation/settings/screens/widgets/legal_disclaimer_dialog.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -77,48 +76,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Card(
-                child: Column(
-                  children: [
-                    Builder(
-                      builder: (tileContext) => ListTile(
-                        leading: const Icon(Icons.backup_outlined),
-                        title: Text(l10n.backupData),
-                        subtitle: const Text(
-                          'Export local database to JSON file',
-                        ),
-                        trailing: state.isLoading
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : const Icon(Icons.share_outlined),
-                        onTap: state.isLoading
-                            ? null
-                            : () => cubit.exportBackup(
-                                sharePositionOrigin:
-                                    ShareOriginHelper.getOriginFromContext(
-                                      tileContext,
-                                    ),
-                              ),
-                      ),
-                    ),
-                    const Divider(height: 1),
-                    ListTile(
-                      leading: const Icon(Icons.gavel_outlined),
-                      title: const Text('Terms & Privacy Disclaimer'),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => showDialog<void>(
-                        context: context,
-                        builder: (_) => const LegalDisclaimerDialog(),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              BackupSectionCard(isLoading: state.isLoading),
             ],
           );
         },

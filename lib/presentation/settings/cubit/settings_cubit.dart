@@ -59,6 +59,28 @@ class SettingsCubit extends Cubit<SettingsState> {
     }
   }
 
+  Future<bool> importBackup() async {
+    emit(state.copyWith(isLoading: true, clearMessage: true));
+    try {
+      final restored = await _backupService.pickAndImportBackupJson();
+      emit(
+        state.copyWith(
+          isLoading: false,
+          message: restored ? 'Data restored successfully!' : null,
+        ),
+      );
+      return restored;
+    } catch (e) {
+      emit(
+        state.copyWith(
+          isLoading: false,
+          message: 'Restore failed: ${e.toString()}',
+        ),
+      );
+      return false;
+    }
+  }
+
   Future<void> toggleProDebug(bool value) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyIsPro, value);
