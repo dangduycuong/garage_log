@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -24,7 +25,7 @@ class BackupService {
        _recordRepo = recordRepo ?? ServiceRecordRepository(),
        _reminderRepo = reminderRepo ?? ReminderRepository();
 
-  Future<void> exportBackupJson() async {
+  Future<void> exportBackupJson({Rect? sharePositionOrigin}) async {
     final vehicles = await _vehicleRepo.getAllVehicles();
     final records = await _recordRepo.getAllRecords();
     final reminders = await _reminderRepo.getAllReminders();
@@ -51,9 +52,11 @@ class BackupService {
     final File backupFile = File(filePath);
     await backupFile.writeAsString(jsonString);
 
-    await Share.shareXFiles([
-      XFile(filePath),
-    ], subject: 'GarageLog Data Backup ($timestamp)');
+    await Share.shareXFiles(
+      [XFile(filePath)],
+      subject: 'GarageLog Data Backup ($timestamp)',
+      sharePositionOrigin: sharePositionOrigin,
+    );
   }
 
   Future<void> importBackupJson(String jsonContent) async {

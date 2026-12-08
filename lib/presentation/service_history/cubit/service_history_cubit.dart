@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
@@ -96,7 +98,6 @@ class ServiceHistoryCubit extends Cubit<ServiceHistoryState> {
       await _recordRepo.updateRecord(record);
     }
 
-    // Tự động cập nhật số ODO hiện tại của xe nếu lần bảo dưỡng này có số ODO cao hơn
     if (odometer > state.vehicle.currentOdometer) {
       final updatedVehicle = state.vehicle.copyWith(
         currentOdometer: odometer,
@@ -114,12 +115,13 @@ class ServiceHistoryCubit extends Cubit<ServiceHistoryState> {
     await loadHistory();
   }
 
-  Future<void> exportPdfReport() async {
+  Future<void> exportPdfReport({Rect? sharePositionOrigin}) async {
     emit(state.copyWith(isExporting: true, clearError: true));
     try {
       await _pdfService.exportAndShareVehicleReport(
         vehicle: state.vehicle,
         records: state.records,
+        sharePositionOrigin: sharePositionOrigin,
       );
       emit(state.copyWith(isExporting: false));
     } catch (e) {

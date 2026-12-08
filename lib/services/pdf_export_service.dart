@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
@@ -11,6 +12,7 @@ class PdfExportService {
   Future<void> exportAndShareVehicleReport({
     required VehicleModel vehicle,
     required List<ServiceRecordModel> records,
+    Rect? sharePositionOrigin,
   }) async {
     final pdfDocument = PdfReportBuilder.buildVehicleHistoryDocument(
       vehicle: vehicle,
@@ -31,8 +33,10 @@ class PdfExportService {
     final File pdfFile = File(filePath);
     await pdfFile.writeAsBytes(bytes);
 
-    await Share.shareXFiles([
-      XFile(filePath),
-    ], subject: '${vehicle.year} ${vehicle.name} - Maintenance History Report');
+    await Share.shareXFiles(
+      [XFile(filePath)],
+      subject: '${vehicle.year} ${vehicle.name} - Maintenance History Report',
+      sharePositionOrigin: sharePositionOrigin,
+    );
   }
 }

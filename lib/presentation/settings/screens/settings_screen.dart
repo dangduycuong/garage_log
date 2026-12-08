@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:garage_log/core/utils/locale_helper.dart';
+import 'package:garage_log/core/utils/share_origin_helper.dart';
 import 'package:garage_log/l10n/app_localizations.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_cubit.dart';
 import 'package:garage_log/presentation/settings/cubit/settings_state.dart';
@@ -79,20 +80,31 @@ class SettingsScreen extends StatelessWidget {
               Card(
                 child: Column(
                   children: [
-                    ListTile(
-                      leading: const Icon(Icons.backup_outlined),
-                      title: Text(l10n.backupData),
-                      subtitle: const Text(
-                        'Export local database to JSON file',
+                    Builder(
+                      builder: (tileContext) => ListTile(
+                        leading: const Icon(Icons.backup_outlined),
+                        title: Text(l10n.backupData),
+                        subtitle: const Text(
+                          'Export local database to JSON file',
+                        ),
+                        trailing: state.isLoading
+                            ? const SizedBox(
+                                width: 20,
+                                height: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.share_outlined),
+                        onTap: state.isLoading
+                            ? null
+                            : () => cubit.exportBackup(
+                                sharePositionOrigin:
+                                    ShareOriginHelper.getOriginFromContext(
+                                      tileContext,
+                                    ),
+                              ),
                       ),
-                      trailing: state.isLoading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.share_outlined),
-                      onTap: state.isLoading ? null : cubit.exportBackup,
                     ),
                     const Divider(height: 1),
                     ListTile(
