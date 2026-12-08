@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:garage_log/core/utils/share_origin_helper.dart';
 import 'package:garage_log/core/widgets/empty_state_widget.dart';
 import 'package:garage_log/data/models/service_record_model.dart';
 import 'package:garage_log/l10n/app_localizations.dart';
@@ -50,16 +51,25 @@ class VehicleDetailScreen extends StatelessWidget {
           appBar: AppBar(
             title: Text(l10n.serviceHistory),
             actions: [
-              IconButton(
-                onPressed: state.isExporting ? null : cubit.exportPdfReport,
-                icon: state.isExporting
-                    ? const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.picture_as_pdf_outlined),
-                tooltip: l10n.exportPdfReport,
+              Builder(
+                builder: (btnContext) => IconButton(
+                  onPressed: state.isExporting
+                      ? null
+                      : () => cubit.exportPdfReport(
+                          sharePositionOrigin:
+                              ShareOriginHelper.getOriginFromContext(
+                                btnContext,
+                              ),
+                        ),
+                  icon: state.isExporting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.picture_as_pdf_outlined),
+                  tooltip: l10n.exportPdfReport,
+                ),
               ),
             ],
           ),

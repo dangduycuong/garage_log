@@ -42,10 +42,12 @@ class SettingsCubit extends Cubit<SettingsState> {
     emit(state.copyWith(themeMode: mode));
   }
 
-  Future<void> exportBackup() async {
+  Future<void> exportBackup({Rect? sharePositionOrigin}) async {
     emit(state.copyWith(isLoading: true, clearMessage: true));
     try {
-      await _backupService.exportBackupJson();
+      await _backupService.exportBackupJson(
+        sharePositionOrigin: sharePositionOrigin,
+      );
       emit(state.copyWith(isLoading: false));
     } catch (e) {
       emit(
